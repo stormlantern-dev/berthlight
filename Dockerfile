@@ -1,6 +1,6 @@
 # The proxy image: the same berthlight binary, running `berthlight proxy`.
 # Static, no shell, non-root (distroless's nonroot user, 65532).
-FROM docker.io/library/golang:1.27@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS build
+FROM docker.io/library/golang:1.27@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
