@@ -1,26 +1,54 @@
 # Keeps pinned digests and SHAs current: base images in the Dockerfiles,
-# GitHub Actions, and Go modules. Weekly, grouped, so updates come as one
-# pull request per ecosystem.
+# GitHub Actions (workflows and the composite actions), the devcontainer's
+# features, and Go modules. Weekly on Monday: minor and patch updates come
+# as one pull request per ecosystem, majors as their own pull requests.
 version: 2
 updates:
   - package-ecosystem: docker
     directories: ["/"]
     schedule:
       interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
     groups:
       images:
         patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
-    directory: /
+    directories: ["/", "/.github/actions/*"]
     schedule:
       interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
     groups:
       actions:
         patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: gomod
     directories: ["/", "/tools/guides"]
     schedule:
       interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
     groups:
       go:
         patterns: ["*"]
+        update-types: [minor, patch]
+  - package-ecosystem: devcontainers
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+    groups:
+      devcontainer-features:
+        patterns: ["*"]
+        update-types: [minor, patch]
